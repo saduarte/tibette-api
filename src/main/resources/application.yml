@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: tibette-api
+
+  # Banco de dados PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tibette_db
+    username: ${DB_USERNAME:tibette}
+    password: ${DB_PASSWORD:tibette}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # 'update' em dev — em produção, use 'validate' e Flyway/Liquibase
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # OAuth2 com Google
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+# Configurações da aplicação
+app:
+  # URL do front-end (para CORS e redirect pós-login)
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+
+  # Segredo do JWT — MUDE ISSO em produção! Use uma string longa e aleatória
+  jwt-secret: ${JWT_SECRET:tibette-secret-key-troque-em-producao-use-256-bits}
+  jwt-expiration-ms: 86400000 # 24 horas
+
+  # Email da moderadora — quem logar com esse email recebe role MODERATOR
+  moderator-email: ${MODERATOR_EMAIL:seuemail@gmail.com}
+
+server:
+  port: 8080
+
+# Log
+logging:
+  level:
+    com.tibette: DEBUG
+    org.springframework.security: DEBUG

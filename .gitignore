@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+*.war
+*.ear
+.idea/
+*.iml
+.DS_Store
+application-prod.yml
+
+# Variáveis de ambiente — NUNCA commitar isso
+.env
+.env.local
+*.env
