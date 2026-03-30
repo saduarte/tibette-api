@@ -134,13 +134,4 @@ src/main/java/com/tibette/api/
     └── PromptRepository.java
 ```
 
----
 
-## Próximos passos
-
-- [ ] Implementar geração de JWT no AuthController
-- [ ] Criar AuthorController e PromptController
-- [ ] Adicionar tratamento global de erros (`@ControllerAdvice`)
-- [ ] Adicionar Flyway para versionamento do banco
-- [ ] Deploy no Railway ou Render
-- [ ] Conectar o front-end Next.js à API
